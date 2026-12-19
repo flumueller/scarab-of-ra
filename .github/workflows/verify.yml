@@ -24,3 +24,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: docker build --pull -t app-ci .
+      - name: Build separate PostgreSQL 16 image
+        run: docker build --pull -t scarab-postgres-ci deploy/postgres
